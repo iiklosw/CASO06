@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookSwap Club — Biblioteca Colaborativa & Cards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="device-frame">
+    <div class="device-notch"></div>
+
+    <section id="splash-screen" class="splash-screen">
+      <div class="splash-content">
+        <div class="book-emblem">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+        </div>
+        <span class="splash-tag">REDE LITERÁRIA ESTUDANTIL</span>
+        <h1 class="splash-logo">BookSwap<span>Club</span></h1>
+        <p class="splash-tagline">Compartilhe histórias, troque livros e colecione cartas literárias raras.</p>
+
+        <div class="boot-track">
+          <div class="boot-fill"></div>
+        </div>
+
+        <button id="btn-start" class="btn-splash">
+          Abrir Biblioteca
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <header class="app-header">
+      <div class="header-top">
+        <div>
+          <span class="header-kicker">Clube de Leitura</span>
+          <h2 id="header-title" class="header-title">Explorar Livros</h2>
+        </div>
+
+        <div class="header-badges">
+          <div class="xp-pill" title="Pontos de Leitura">
+            <span class="dot-amber"></span>
+            <strong id="hud-xp">0</strong> XP
+          </div>
+        </div>
+      </div>
+
+      <div class="search-bar-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" id="quick-search-input" placeholder="Buscar título, autor ou gênero...">
+      </div>
+    </header>
+
+    <main class="app-viewport">
+
+      <section id="screen-explore" class="screen active">
+        <div class="genre-pills" id="genre-filters">
+          <button class="pill active" data-genre="Todos">Todos</button>
+          <button class="pill" data-genre="Fantasia">Fantasia</button>
+          <button class="pill" data-genre="Sci-Fi">Sci-Fi</button>
+          <button class="pill" data-genre="Mangá">Mangá</button>
+          <button class="pill" data-genre="Suspense">Suspense</button>
+        </div>
+
+        <div id="books-grid" class="books-grid"></div>
+      </section>
+
+      <section id="screen-loans" class="screen">
+        <div class="pack-banner">
+          <div>
+            <span class="pack-kicker">RECOMPENSA DE LEITURA</span>
+            <h4>Pacotes Literários Disponíveis: <strong id="packs-available">1</strong></h4>
+            <p>Conclua leituras ou cadastre livros para ganhar pacotes.</p>
+          </div>
+          <button id="btn-open-pack" class="btn-pack">Abrir Pacote</button>
+        </div>
+
+        <div class="section-row">
+          <h3>Empréstimos & Trocas Ativas</h3>
+          <span id="loans-count" class="count-badge">0</span>
+        </div>
+
+        <div id="loans-list" class="loans-list"></div>
+      </section>
+
+      <section id="screen-album" class="screen">
+        <div class="album-header-card">
+          <div>
+            <span class="album-kicker">COLEÇÃO OFICIAL</span>
+            <h3>Álbum de Cartas Literárias</h3>
+          </div>
+          <span id="cards-collected-badge" class="album-counter">0/6</span>
+        </div>
+
+        <div id="cards-grid" class="cards-grid"></div>
+      </section>
+
+      <section id="screen-profile" class="screen">
+        <div class="reader-card">
+          <span class="reader-tier" id="reader-rank-badge">NÍVEL 1 • LEITOR INICIANTE</span>
+          <h3 id="reader-rank-title">Aprendiz das Páginas</h3>
+          <p id="reader-rank-hint">Acumule 150 XP para evoluir para Guardião dos Tomos.</p>
+
+          <div class="xp-track">
+            <div id="reader-xp-bar" class="xp-fill" style="width: 0%"></div>
+          </div>
+
+          <div class="reader-stats">
+            <div class="r-stat">
+              <strong id="stat-books-read">0</strong>
+              <span>Lidos</span>
+            </div>
+            <div class="r-stat">
+              <strong id="stat-books-shared">0</strong>
+              <span>Doados/Troca</span>
+            </div>
+            <div class="r-stat">
+              <strong id="stat-cards-owned">0</strong>
+              <span>Cartas</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-row">
+          <h3>Disponibilizar Livro para Troca</h3>
+        </div>
+
+        <form id="add-book-form" class="share-form">
+          <input type="text" id="book-title-input" placeholder="Título do livro ou mangá" required maxlength="45">
+          <div class="form-row-2">
+            <input type="text" id="book-author-input" placeholder="Autor(a)" required maxlength="30">
+            <select id="book-genre-input">
+              <option value="Fantasia">Fantasia</option>
+              <option value="Sci-Fi">Sci-Fi</option>
+              <option value="Mangá">Mangá</option>
+              <option value="Suspense">Suspense</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-primary">Cadastrar Livro (+1 Pacote Card)</button>
+        </form>
+      </section>
+
+    </main>
+
+    <div id="pack-modal" class="modal-overlay hidden">
+      <div class="pack-reveal-card">
+        <span id="reveal-rarity" class="rarity-tag">CARTA RARA</span>
+        <div class="reveal-art">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </div>
+        <h3 id="reveal-card-name">Nome do Personagem</h3>
+        <p id="reveal-card-book">Obra Literária</p>
+        <span id="reveal-card-power" class="card-power-pill">+40 XP Literário</span>
+        <button id="btn-close-pack" class="btn-primary" style="margin-top: 16px;">Guardar no Álbum</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-screen="screen-explore" data-title="Explorar Livros">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+        <span>Explorar</span>
+      </button>
+
+      <button class="nav-btn" data-screen="screen-loans" data-title="Meus Empréstimos">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+        </svg>
+        <span>Empréstimos</span>
+      </button>
+
+      <button class="nav-btn" data-screen="screen-album" data-title="Álbum de Cards">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/>
+        </svg>
+        <span>Álbum Cards</span>
+      </button>
+
+      <button class="nav-btn" data-screen="screen-profile" data-title="Perfil Leitor">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span>Perfil</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
